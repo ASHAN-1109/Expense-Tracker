@@ -1,0 +1,257 @@
+/* Google Font */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+
+/*General Styling*/
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    font-family: 'poppins', sans-serif;
+    background: #f5f6fc;
+    color: #25234a;
+}
+
+/*header*/
+
+header{
+    padding: 15px 0;
+}
+
+header h2{
+    color: #29265f;
+    font-size: 28px;
+}
+
+header p{
+    font-size: 14px;
+}
+
+header .badge{
+    background:linear-gradient(135deg,#5546e8,#8065f5) !important;
+    border-radius: 10px;
+    font-size: 13px;
+}
+
+/*summery cards*/
+
+.summary-card{
+    padding: 25px;
+    border-radius: 16px;
+    border: 1px solid transparent;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+    transition: 0.3s ease;
+}
+
+.summary-card:hover{
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.summary-card p{
+    font-size: 16px;
+    font-weight: 500;
+    margin-bottom: 8px;
+}
+
+.summary-card h3 {
+    font-size: 25px;
+    font-weight: 700;
+    margin-bottom: 0;
+}
+
+.balance-card{
+    background:  #eaf0ff;
+    border-color: #cbd8ff;
+}
+
+
+.income-card{
+    background:  #e8f8ee;
+    border-color:  #c6efd2;
+}
+
+.expense-card{
+    background:   #fff0f2;
+    border-color:  #ffd0d8;
+}
+
+/*main card*/
+
+.card{
+    border-radius: 16px !important;
+    background: #ffffff;
+}
+
+.card h4{
+    color:#29265f;
+    font-size: 19px;
+    font-weight: 600;
+
+}
+
+/*form styling*/
+
+.form-label{
+    font-size: 14px;
+    font-weight: 600;
+     color: #39375f;
+}
+
+.form-control,
+.form-select {
+    padding: 11px 14px;
+    border: 1px solid #dfe1ed;
+    border-radius: 9px;
+    font-size: 14px;
+}
+
+
+.form-control:focus,
+.form-select:focus {
+    border-color: #6554e8;
+    box-shadow: 0 0 0 3px rgba(101, 84, 232, 0.12);
+}
+.btn-primary{
+    background: linear-gradient(135deg, #5546e8, #8065f5);
+    border: none;
+    padding:12px;
+    border-radius: 9px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.btn-primary:hover{
+    background: linear-gradient(135deg,  #4435d1, #6c51e8);
+    transform: translateY(-2px);
+}
+
+
+/*search input*/
+
+#searchinput{
+    max-width: 280px;
+    margin-left: auto;
+}
+
+/*table styling*/
+
+.table thead th{
+    background: #eeedff;
+    color: #302c69;
+    font-weight: 600;
+    padding: 14px;
+    border-bottom: none;
+}
+
+.table tbody td{
+    padding: 13px 14px;
+    border-color: #eeeeF5;
+    vertical-align: middle;
+}
+
+
+.table tbody tr:hover {
+    background: #f8f8ff;
+}
+
+/*transaction type*/
+
+.income-badge{
+    background: #d9f7e3;
+    color: #168344;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 12px; 
+    font-weight: 600;
+
+}
+
+.expense-badge{
+    background: #ffe0e4;
+    color: #d12e42;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 12px; 
+    font-weight: 600;
+
+}
+
+/*action buttons*/
+
+.edit-btn,
+.delete-btn{
+    border: none;
+    padding: 6px 10px;
+    border-radius: 6px;
+    color: white;
+    cursor: pointer;
+    margin-right: 5px;
+
+}
+
+.edit-btn {
+    background: #3478f6;
+}
+
+.delete-btn {
+    background: #ed4545;
+}
+
+.edit-btn:hover {
+    background: #205bd0;
+}
+
+.delete-btn:hover {
+    background: #c92e2e;
+}
+/* Responsive Design */
+@media (max-width: 768px) {
+
+    header h2 {
+        font-size: 22px;
+    }
+
+    .summary-card {
+        padding: 20px;
+    }
+
+    .summary-card h3 {
+        font-size: 22px;
+    }
+
+    .card {
+        padding: 18px !important;
+    }
+
+    #searchinput {
+        max-width: 100%;
+    }
+
+    .table {
+        min-width: 600px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    header {
+        align-items: flex-start !important;
+    }
+
+    header h2 {
+        font-size: 19px;
+    }
+
+    header .badge {
+        font-size: 10px;
+    }
+
+    .summary-card h3 {
+        font-size: 20px;
+    }
+}
