@@ -35,9 +35,9 @@ function updateSummary() {
 
     transactions.forEach(function(transaction) {
         if (transaction.type === "income") {
-            income += transaction.amount;
+            income += Number(transaction.amount);
         } else {
-            expense += transaction.amount;
+            expense += Number(transaction.amount);
         }
     });
 
@@ -73,30 +73,41 @@ function displayTransactions(data = transactions) {
         categoryCell.textContent = transaction.category;
 
         const typeCell = document.createElement("td");
+
         const typeBadge = document.createElement("span");
+
         typeBadge.className = transaction.type === "income"
             ? "income-badge"
             : "expense-badge";
+
         typeBadge.textContent = transaction.type;
+
         typeCell.appendChild(typeBadge);
 
         const amountCell = document.createElement("td");
+
         amountCell.textContent =
             (transaction.type === "income" ? "+ " : "- ") +
             formatAmount(transaction.amount);
 
         const actionCell = document.createElement("td");
 
+        // Edit Button
         const editButton = document.createElement("button");
+
         editButton.className = "edit-btn";
         editButton.textContent = "Edit";
+
         editButton.addEventListener("click", function() {
             editTransaction(transaction.id);
         });
 
+        // Delete Button
         const deleteButton = document.createElement("button");
+
         deleteButton.className = "delete-btn";
         deleteButton.textContent = "Delete";
+
         deleteButton.addEventListener("click", function() {
             deleteTransaction(transaction.id);
         });
@@ -124,14 +135,21 @@ transactionForm.addEventListener("submit", function(event) {
     const category = categoryInput.value;
     const type = typeInput.value;
 
-    if (!description || !category || !type ||
-        !Number.isFinite(amount) || amount <= 0) {
+    // Input Validation
+    if (
+        !description ||
+        !category ||
+        !type ||
+        !Number.isFinite(amount) ||
+        amount <= 0
+    ) {
         alert("Please enter valid transaction details.");
         return;
     }
 
     if (editId !== null) {
 
+        // Update Existing Transaction
         const transaction = transactions.find(function(item) {
             return item.id === editId;
         });
@@ -150,6 +168,7 @@ transactionForm.addEventListener("submit", function(event) {
 
     } else {
 
+        // Add New Transaction
         const newTransaction = {
             id: Date.now(),
             description: description,
@@ -180,8 +199,11 @@ function deleteTransaction(id) {
     });
 
     if (editId === id) {
+
         editId = null;
+
         transactionForm.reset();
+
         transactionForm.querySelector("button[type='submit']")
             .textContent = "Add Transaction";
     }
@@ -218,7 +240,7 @@ function editTransaction(id) {
 // Search Transactions
 searchInput.addEventListener("input", function() {
 
-    const searchValue = searchInput.value.toLowerCase();
+    const searchValue = searchInput.value.toLowerCase().trim();
 
     const filteredTransactions = transactions.filter(function(transaction) {
 
@@ -232,24 +254,6 @@ searchInput.addEventListener("input", function() {
 
     displayTransactions(filteredTransactions);
 });
-
-transactions = [
-    {
-        id: 1,
-        description: "Salary",
-        amount: 50000,
-        category: "Others",
-        type: "income"
-    },
-    {
-        id: 2,
-        description: "Food",
-        amount: 2000,
-        category: "Food",
-        type: "expense"
-    }
-];
-
 
 // Initial Display
 updateSummary();
